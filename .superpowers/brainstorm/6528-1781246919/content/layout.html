@@ -1,0 +1,74 @@
+<h2>UI Layout Design</h2>
+<p class="subtitle">Choose the main layout style for the VSCode-like interface</p>
+
+<div class="split">
+  <div class="mockup">
+    <div class="mockup-header">Option A: Traditional</div>
+    <div class="mockup-body" style="padding: 16px;">
+      <div style="display: flex; height: 400px; gap: 4px;">
+        <div class="mock-sidebar" style="width: 200px; background: #1e1e1e; color: #ccc; padding: 8px;">
+          <div style="font-size: 10px; margin-bottom: 8px; color: #888;">EXPLORER</div>
+          <div style="font-size: 11px;">
+            <div style="padding: 2px 0;">📁 common</div>
+            <div style="padding: 2px 0; padding-left: 16px;">ByteGroup.java</div>
+            <div style="padding: 2px 0; padding-left: 16px;">CryptUtils.java</div>
+            <div style="padding: 2px 0;">📁 util</div>
+          </div>
+        </div>
+        <div style="flex: 1; display: flex; flex-direction: column;">
+          <div class="mock-nav" style="background: #2d2d2d; padding: 6px; font-size: 11px; color: #888;">ByteGroup.java × | CryptUtils.java ×</div>
+          <div style="flex: 1; background: #1e1e1e; padding: 12px; font-size: 11px; color: #9cdcfe; font-family: monospace;">
+            <div style="color: #569cd6;">public class</div>
+            <div style="color: #4ec9b0;"> ByteGroup</div>
+            <div style="color: #d4d4d4;">{</div>
+            <div style="color: #d4d4d4; padding-left: 16px;">ArrayList&lt;Byte&gt; byteContainer;</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="mockup">
+    <div class="mockup-header">Option B: Tabs on Left</div>
+    <div class="mockup-body" style="padding: 16px;">
+      <div style="display: flex; height: 400px; gap: 4px;">
+        <div class="mock-sidebar" style="width: 48px; background: #252526; color: #ccc; padding: 8px 4px;">
+          <div style="font-size: 18px; text-align: center; margin-bottom: 8px;">📁</div>
+          <div style="font-size: 18px; text-align: center; margin-bottom: 8px;">🔍</div>
+          <div style="font-size: 18px; text-align: center;">📦</div>
+        </div>
+        <div class="mock-sidebar" style="width: 160px; background: #1e1e1e; color: #ccc; padding: 8px;">
+          <div style="font-size: 10px; margin-bottom: 8px; color: #888;">EXPLORER</div>
+          <div style="font-size: 11px;">
+            <div style="padding: 2px 0;">📁 common</div>
+            <div style="padding: 2px 0; padding-left: 16px;">ByteGroup</div>
+          </div>
+        </div>
+        <div style="flex: 1; display: flex; flex-direction: column;">
+          <div class="mock-nav" style="background: #2d2d2d; padding: 6px; font-size: 11px; color: #888;">ByteGroup.java ×</div>
+          <div style="flex: 1; background: #1e1e1e; padding: 12px; font-size: 11px; color: #9cdcfe; font-family: monospace;">
+            <div style="color: #569cd6;">public class</div>
+            <div style="color: #4ec9b0;"> ByteGroup</div>
+            <div style="color: #d4d4d4;">{</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="options" style="margin-top: 20px;">
+  <div class="option" data-choice="a" onclick="toggleSelect(this)">
+    <div class="letter">A</div>
+    <div class="content">
+      <h3>Traditional Sidebar</h3>
+      <p>Left sidebar with file tree, right panel with tabs and code. Familiar VSCode experience.</p>
+    </div>
+  </div>
+  <div class="option" data-choice="b" onclick="toggleSelect(this)">
+    <div class="letter">B</div>
+    <div class="content">
+      <h3>Icon Bar + Sidebar</h3>
+      <p>Activity bar with icons + collapsible file tree. More compact, more screen space for code.</p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>CFR Wrapper</title>
+  <script src="4.3/loader.js"></script>
+</head>
+<body>
+  <script>
+    // Calculate base URL from the iframe's own location
+    const {pathname} = new URL(location.href);
+    const baseUrl = pathname.substring(0, pathname.lastIndexOf('/') + 1);
+
+    async function runCFR(inputData, inputFileName, outputFileName) {
+      try {
+        await cheerpjInit();
+
+        const inputPath = `/str/${inputFileName}`;
+        cheerpOSAddStringFile(inputPath, inputData);
+
+        const jarPath = `/app${baseUrl}cfr-0.153.jar`;
+        const outputPath = `/files/${outputFileName}`;
+
+        await cheerpjRunJar(jarPath, inputPath, `--singleoutput`, outputPath);
+
+        const blob = await cjFileBlob(outputPath);
+        const text = await blob.text();
+
+        parent.postMessage({ type: 'cfr-output', data: text }, '*');
+      } catch (e) {
+        parent.postMessage({ type: 'cfr-error', data: e.message }, '*');
+      }
+    }
+
+    window.addEventListener('message', async (e) => {
+      if (e.data.type === 'run-cfr') {
+        const { inputData, inputFileName, outputFileName } = e.data;
+        await runCFR(inputData, inputFileName, outputFileName);
+      }
+    });
+
+    parent.postMessage({ type: 'ready' }, '*');
+  </script>
+</body>
+</html>
